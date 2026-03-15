@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+    --primary: 250 60% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 20% 20%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 340 75% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 85%;
+    --input: 220 13% 85%;
+    --ring: 250 60% 52%;
+    --radius: 0.75rem;
+
+    /* Worksheet-specific */
+    --ws-header-a: linear-gradient(135deg, hsl(250 60% 52%), hsl(280 70% 55%));
+    --ws-header-b: linear-gradient(135deg, hsl(160 60% 42%), hsl(180 70% 45%));
+    --ws-section-a: 250 60% 52%;
+    --ws-section-b: 200 70% 50%;
+    --ws-section-c: 340 75% 55%;
+    --ws-section-d: 30 85% 55%;
+    --ws-section-e: 160 60% 42%;
+    --ws-section-f: 280 60% 50%;
+    --ws-section-g: 15 80% 55%;
+    --ws-section-h: 0 70% 55%;
+    --ws-section-i: 45 90% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+/* A4 Print Styles */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 5mm;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  background: white;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .a4-page {
+    page-break-after: always;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .a4-page:last-child {
+    page-break-after: auto;
+  }
+}
+
+@media screen {
+  .a4-page {
+    margin: 20px auto;
+    box-shadow: 0 4px 24px -4px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+    border-radius: 4px;
+  }
+}
