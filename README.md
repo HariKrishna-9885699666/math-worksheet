@@ -2,6 +2,8 @@
 
 A web application to generate printable math worksheets for addition, subtraction, multiplication and division.
 
+[![Demo](https://img.shields.io/badge/Demo-Live%20Preview-blue?style=for-the-badge)](https://maths-worksheet.vercel.app/) 
+
 ## Technologies Used
 
 - Vite
